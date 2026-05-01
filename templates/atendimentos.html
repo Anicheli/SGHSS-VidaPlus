@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4 shadow-sm mb-4">
+    <h3>🩺 Agenda e Atendimento</h3>
+    <form method="POST" class="row g-3">
+        <div class="col-md-4">
+            <select name="medico" class="form-select" required>
+                <option value="">Selecione o Médico...</option>
+                {% for m in medicos %}
+                    <option value="{{ m['nome'] }} (CRM: {{ m['crm'] }})">{{ m['nome'] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4"><input type="text" name="paciente" class="form-control" placeholder="Paciente" required></div>
+        <div class="col-md-4"><input type="datetime-local" name="data" class="form-control" required></div>
+        <div class="col-md-3">
+            <select name="tipo" class="form-select">
+                <option value="Presencial">Presencial</option>
+                <option value="Teleconsulta">Teleconsulta</option>
+            </select>
+        </div>
+        <div class="col-md-9"><input type="text" name="observacao" class="form-control" placeholder="Observações rápidas"></div>
+        <div class="col-12 text-end"><button type="submit" class="btn btn-primary">Agendar Consulta</button></div>
+    </form>
+</div>
+
+<table class="table bg-white shadow-sm align-middle">
+    <thead class="table-dark">
+        <tr><th>Paciente</th><th>Médico</th><th>Data</th><th>Status</th><th>Ações</th></tr>
+    </thead>
+    <tbody>
+        {% for a in atendimentos %}
+        <tr>
+            <td><strong>{{ a['paciente'] }}</strong></td>
+            <td><small>{{ a['medico'] }}</small></td>
+            <td>{{ a['data'] }}</td>
+            <td><span class="badge {{ 'bg-warning' if a['status'] == 'Agendado' else 'bg-success' }}">{{ a['status'] }}</span></td>
+            <td>
+                {% if a['tipo'] == 'Teleconsulta' %}<a href="{{ a['link_video'] }}" target="_blank" class="btn btn-sm btn-info text-white">🎥</a>{% endif %}
+                <a href="/prescrever/{{ a['id'] }}" class="btn btn-sm btn-warning">🩺 Atender</a>
+                {% if a['prescricao'] %}<a href="/baixar_receita/{{ a['id'] }}" class="btn btn-sm btn-success">📄</a>{% endif %}
+                <a href="/excluir_atendimento/{{ a['id'] }}" class="btn btn-sm btn-outline-danger">❌</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

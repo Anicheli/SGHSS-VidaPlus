@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row text-center">
+    <div class="col-12 mb-4">
+        <h1 class="display-5 fw-bold">Painel de Controle</h1>
+        <p class="text-muted">Bem-vindo ao Sistema de Gestão Hospitalar VidaPlus</p>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card p-4 h-100">
+            <h3>👥 Pacientes</h3>
+            <p>Cadastro e histórico clínico.</p>
+            <a href="/pacientes" class="btn btn-primary mt-auto">Acessar</a>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card p-4 h-100">
+            <h3>🩺 Atendimentos</h3>
+            <p>Consultas e Telemedicina.</p>
+            <a href="/atendimentos" class="btn btn-primary mt-auto">Acessar</a>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card p-4 h-100">
+            <h3>👨‍⚕️ Médicos</h3>
+            <p>Gestão de corpo clínico.</p>
+            <a href="/medicos" class="btn btn-primary mt-auto">Acessar</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

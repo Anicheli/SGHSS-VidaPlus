@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4 shadow-sm mb-4">
+    <h3>👥 Cadastro de Paciente</h3>
+    <form method="POST" class="row g-3">
+        <div class="col-md-4"><input type="text" name="nome" class="form-control" placeholder="Nome" required></div>
+        <div class="col-md-4"><input type="text" name="cpf" class="form-control" placeholder="CPF" required></div>
+        <div class="col-md-4">
+            <select name="unidade" class="form-select" required>
+                <option value="">Selecione a Unidade Hospitalar</option>
+                {% for u in unidades %}
+                    <option value="{{ u['nome'] }}">{{ u['nome'] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-12"><input type="text" name="historico" class="form-control" placeholder="Histórico Médico"></div>
+        <input type="hidden" name="telefone" value="-">
+        <div class="col-12"><button type="submit" class="btn btn-primary">Cadastrar</button></div>
+    </form>
+</div>
+
+<table class="table bg-white shadow-sm rounded">
+    <thead class="table-dark">
+        <tr><th>Nome</th><th>CPF</th><th>Unidade</th><th>Ações</th></tr>
+    </thead>
+    <tbody>
+        {% for p in pacientes %}
+        <tr>
+            <td>{{ p['nome'] }}</td><td>{{ p['cpf'] }}</td><td>{{ p['unidade'] }}</td>
+            <td><a href="/excluir_paciente/{{ p['id'] }}" class="btn btn-sm btn-danger">Excluir</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

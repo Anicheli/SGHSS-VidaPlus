@@ -1,0 +1,13 @@
+:root {
+    --primary: #2563eb; --secondary: #64748b; --success: #16a34a; --danger: #ef4444; --light: #f8fafc;
+}
+body { background-color: #f1f5f9; font-family: 'Inter', sans-serif; }
+.navbar { background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.card { border: none; border-radius: 12px; transition: 0.3s; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+.card:hover { transform: translateY(-4px); }
+.btn-primary { background-color: var(--primary); border: none; }
+.btn-back { background: var(--secondary); color: white; padding: 8px 16px; border-radius: 8px; text-decoration: none; }
+.btn-back:hover { background: #475569; color: white; }
+.table { background: white; border-radius: 12px; overflow: hidden; }
+.badge-crm { background: #e0e7ff; color: #4338ca; padding: 4px 8px; border-radius: 6px; font-weight: bold; }
+.badge-tele { background: #dcfce7; color: #166534; font-weight: bold; }

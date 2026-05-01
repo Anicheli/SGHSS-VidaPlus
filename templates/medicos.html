@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4 shadow-sm mb-4">
+    <h3>👨‍⚕️ Gestão de Médicos</h3>
+    <form method="POST" class="row g-3">
+        <div class="col-md-5"><input type="text" name="nome" class="form-control" placeholder="Nome do Médico" required></div>
+        <div class="col-md-3"><input type="text" name="crm" class="form-control" placeholder="CRM" required></div>
+        <div class="col-md-4"><input type="text" name="especialidade" class="form-control" placeholder="Especialidade"></div>
+        <div class="col-md-10"><input type="text" name="agenda" class="form-control" placeholder="Horários/Agenda"></div>
+        <div class="col-md-2"><button type="submit" class="btn btn-primary w-100">Adicionar</button></div>
+    </form>
+</div>
+
+<table class="table bg-white shadow-sm rounded">
+    <thead class="table-dark">
+        <tr><th>Nome</th><th>CRM</th><th>Especialidade</th><th>Ações</th></tr>
+    </thead>
+    <tbody>
+        {% for m in medicos %}
+        <tr>
+            <td>{{ m['nome'] }}</td><td>{{ m['crm'] }}</td><td>{{ m['especialidade'] }}</td>
+            <td><a href="/excluir_medico/{{ m['id'] }}" class="btn btn-sm btn-danger" onclick="return confirm('Excluir médico?')">Remover</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

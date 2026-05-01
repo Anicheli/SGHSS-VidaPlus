@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card p-4 shadow-sm">
+            <h5>🏥 Nova Unidade</h5>
+            <form method="POST">
+                <input type="text" name="nome_unidade" class="form-control mb-2" placeholder="Nome do Hospital" required>
+                <input type="text" name="localizacao" class="form-control mb-2" placeholder="Cidade/UF">
+                <button type="submit" class="btn btn-success w-100">Cadastrar</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card p-4 shadow-sm">
+            <h5>Unidades Cadastradas</h5>
+            <table class="table">
+                <thead><tr><th>Nome</th><th>Localização</th><th>Ação</th></tr></thead>
+                <tbody>
+                    {% for u in unidades %}
+                    <tr>
+                        <td>{{ u['nome'] }}</td><td>{{ u['localizacao'] }}</td>
+                        <td><a href="/excluir_unidade/{{ u['id'] }}" class="btn btn-sm btn-outline-danger">Remover</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

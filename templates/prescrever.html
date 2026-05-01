@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h3>🩺 Consultório: {{ a['paciente'] }}</h3>
+            <p class="mb-0">Médico: {{ a['medico'] }} | Obs: {{ a['observacao'] }}</p>
+        </div>
+        <div class="card-body">
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="fw-bold">💊 Prescrição Médica</label>
+                    <textarea name="prescricao" class="form-control" rows="10" placeholder="Digite os medicamentos e orientações..." required>{{ a['prescricao'] }}</textarea>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="fw-bold">📅 Dias de Atestado</label>
+                        <input type="number" name="atestado_dias" class="form-control" value="{{ a['atestado_dias'] }}">
+                    </div>
+                </div>
+                <div class="mt-4 text-end">
+                    <a href="/atendimentos" class="btn btn-secondary">Voltar</a>
+                    <button type="submit" class="btn btn-success px-5">Salvar e Finalizar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
