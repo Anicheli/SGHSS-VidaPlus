@@ -67,20 +67,4 @@ Senha: admin123
 
 
 
-📁 Estrutura do Projeto
-Plaintext
-├── app.py              # Arquivo principal (Rotas e Lógica de Negócio)
-├── database.db         # Banco de Dados SQLite (Gerado automaticamente)
-├── logs.txt            # Arquivo de auditoria do sistema
-└── templates/          # Arquivos HTML (Jinja2)
-    ├── base.html       # Template pai (Menu e Header)
-    ├── login.html      # Tela de autenticação
-    ├── index.html      # Dashboard inicial
-    ├── pacientes.html  # Gestão de pacientes
-    ├── medicos.html    # Gestão de corpo clínico
-    ├── atendimentos.html # Agenda e listagem de consultas
-    ├── prescrever.html # Tela de consultório médico
-    └── relatorios.html # Painel administrativo (Unidades e Logs)
-
-
 Projeto desenvolvido para fins acadêmicos - 2026
